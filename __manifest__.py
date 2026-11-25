@@ -1,5 +1,3 @@
-# dwell_management/__manifest__.py
-
 {
     'name': 'Dwell - Holiday Home Management',
     'version': '19.0.1.0',
@@ -9,7 +7,6 @@
     'depends': ['base'],
 
     'data': [
-        'security/security.xml',
         'security/ir.model.access.csv',
         'data/rental_agreement_sequence.xml',
         'views/property_views.xml',
@@ -23,4 +20,4 @@
 
     'installable': True,
     'application': True,
-}                       
+}
