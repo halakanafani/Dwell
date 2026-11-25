@@ -1,5 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_dwell_property_user,access.dwell.property.user,model_dwell_property,,1,1,1,1
+access_dwell_unit_user,access.dwell.unit.user,model_dwell_unit,,1,1,1,1
+access_dwell_unit_manager,dwell.unit.manager,model_dwell_unit,dwell_management.group_dwell_manager,1,1,1,1
 access_dwell_booking_user,access.dwell.booking.user,model_dwell_booking,,1,1,1,1
 access_dwell_booking,dwell.booking,model_dwell_booking,base.group_user,1,1,1,1
 access_dwell_rental_agreement,dwell.rental.agreement,model_dwell_rental_agreement,base.group_user,1,1,1,1
