@@ -7,7 +7,7 @@
     'depends': ['base'],
 
     'data': [
-        'security/dwell_security.xml',
+        'security/security.xml',
         'security/ir.model.access.csv',
         'data/rental_agreement_sequence.xml',
         'views/property_views.xml',

@@ -1,16 +1,3 @@
-$ErrorActionPreference = "Stop"
-
-& {
-    Set-Location "C:\Program Files\Odoo 19.0.20260714\server\workshop\workshop\dwell_management"
-    $target = Join-Path (Get-Location) "security\security.xml"
-
-    # Show and back up the current file
-    Get-Content $target -TotalCount 10
-    $backup = Join-Path $env:TEMP "security.xml.$(Get-Date -Format yyyyMMdd-HHmmss).bak"
-    Copy-Item $target $backup
-    Write-Host "Backup: $backup"
-
-    $xml = @'
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
@@ -22,11 +9,3 @@ $ErrorActionPreference = "Stop"
         </record>
     </data>
 </odoo>
-'@
-    [System.IO.File]::WriteAllText($target, $xml, [System.Text.UTF8Encoding]::new($false))
-
-    # Throws an error if the XML is malformed
-    $check = New-Object System.Xml.XmlDocument
-    $check.Load($target)
-    Write-Host "XML parses OK"
-}
