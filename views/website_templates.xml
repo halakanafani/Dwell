@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dwell_homepage" name="Dwell Home">
+        <t t-call="website.layout">
+            <div class="container py-5 my-5 text-center">
+                <h1 class="display-3 dwell-font-serif" style="color: var(--dwell-gold-light);">Stay where the stars align</h1>
+                <p class="lead my-3" style="color: rgba(252, 246, 227, 0.85); max-width: 650px; margin: 0 auto;">
+                    Calm, beautifully kept holiday homes across Dubai, booked in minutes.
+                </p>
+                <div class="mt-4">
+                    <a href="/stays" class="btn dwell-btn-primary">Explore Stays</a>
+                </div>
+
+                <div class="row mt-5 pt-4 text-start">
+                    <t t-foreach="properties" t-as="prop">
+                        <div class="col-md-4 mb-4">
+                            <div class="card dwell-glass-card p-3 h-100">
+                                <h4 class="dwell-font-serif text-white" t-esc="prop.name"/>
+                                <p class="text-warning mb-1" t-esc="prop.address"/>
+                                <small class="text-muted" t-esc="prop.property_type"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="dwell_stays_page" name="Dwell Stays">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <h2 class="dwell-font-serif text-warning mb-4">Available Holiday Homes</h2>
+                <div class="row text-start">
+                    <t t-foreach="properties" t-as="prop">
+                        <div class="col-md-4 mb-4">
+                            <div class="card dwell-glass-card p-4">
+                                <h3 class="dwell-font-serif text-white" t-esc="prop.name"/>
+                                <p style="color: var(--dwell-gold-light);" t-esc="prop.address"/>
+                                <a href="/web/login?redirect=/my-trips" class="btn dwell-btn-primary btn-sm mt-2">Book Stay</a>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

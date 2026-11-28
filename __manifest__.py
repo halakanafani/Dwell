@@ -4,7 +4,7 @@
     'category': 'Real Estate',
     'summary': 'Short-Term Rental & DTCM Compliance System',
     'author': 'Supernova Team',
-    'depends': ['base',"web"],
+    'depends': ['base', 'web', 'mail'],
 
     'data': [
         'security/security.xml',

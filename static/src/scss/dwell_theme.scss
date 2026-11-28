@@ -1,0 +1,334 @@
+// DWELL theme: colours and type taken from the DWELL deck.
+// Indigo starry backdrop, cream "paper" surfaces, gold accents.
+
+@font-face {
+    font-family: "Dwell Heading";
+    src: local("Kelvinch Bold"), local("Kelvinch-Bold"),
+         url("/dwell_management/static/src/fonts/Kelvinch-Bold.otf") format("opentype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Dwell Body";
+    src: url("/dwell_management/static/src/fonts/OpenSans.ttf") format("truetype");
+    font-weight: 300 800;
+    font-display: swap;
+}
+
+$dw-indigo: #402F67;
+$dw-indigo-deep: #2B1F4A;
+$dw-ink: #2F2150;
+$dw-cream: #FFF1CF;
+$dw-paper: #FFF9EA;
+$dw-gold: #EBB869;
+$dw-pink: #FFCCE3;
+$dw-orchid: #C671D1;
+$dw-line: #EADBB8;
+$dw-head: "Dwell Heading", "Gentium Book Plus", Georgia, serif;
+$dw-body: "Dwell Body", "Open Sans", sans-serif;
+$dw-img: "/dwell_management/static/src/img";
+
+// ---------- Type ----------
+.o_web_client, .modal, .o-dropdown--menu, .popover {
+    font-family: $dw-body !important;
+}
+.o_web_client, .modal {
+    h1, h2, h3, h4, .o_menu_brand, .o_horizontal_separator, .modal-title {
+        font-family: $dw-head !important;
+    }
+}
+
+// ---------- Navbar ----------
+.o_main_navbar {
+    background: $dw-indigo-deep !important;
+    border-bottom: 2px solid $dw-gold !important;
+
+    .o_menu_brand, .o_nav_entry, .o_menu_toggle,
+    .o_menu_sections .dropdown-toggle, .o_menu_systray > * > * {
+        color: $dw-cream !important;
+    }
+    .o_nav_entry:hover, .o_menu_sections .dropdown-toggle:hover {
+        background: rgba($dw-cream, .12) !important;
+    }
+    .o_menu_brand { font-size: 1.35rem; align-items: center; }
+
+    // Deck wordmark, only inside the Dwell app
+    .o_menu_brand[data-menu-xmlid="dwell_management.menu_dwell_root"] {
+        width: 112px;
+        font-size: 0 !important;
+        background: url("/dwell_management/static/src/img/wordmark.png") center / 92px auto no-repeat !important;
+    }
+}
+
+// ---------- Full-screen starry backdrop ----------
+.o_web_client > .o_action_manager {
+    background:
+        url("/dwell_management/static/src/img/wave_tr.svg") right top / 270px auto no-repeat,
+        url("/dwell_management/static/src/img/wave_bl.svg") left bottom / 330px auto no-repeat,
+        url("/dwell_management/static/src/img/stars.svg") 0 0 / 640px 640px repeat,
+        radial-gradient(ellipse at 50% 35%, #4D3A7C 0%, $dw-indigo 55%, #342556 100%) !important;
+
+    .o_action, .o_view_controller, .o_content,
+    .o_kanban_renderer, .o_list_renderer, .o_form_view_container, .o_form_sheet_bg {
+        background: transparent !important;
+    }
+    .o_form_sheet_bg { border: 0 !important; }
+
+    // ---------- Control panel ----------
+    .o_control_panel {
+        background: transparent !important;
+        border: 0 !important;
+        padding-top: 18px;
+        padding-bottom: 14px;
+    }
+    .o_breadcrumb, .o_last_breadcrumb_item, .o_last_breadcrumb_item > span {
+        font-family: $dw-head !important;
+        color: $dw-cream !important;
+    }
+    .o_last_breadcrumb_item { font-size: 1.7rem; line-height: 1.2; }
+    .o_breadcrumb a, .o_control_panel_breadcrumbs .o_back_button a { color: $dw-gold !important; }
+    .o_control_panel_breadcrumbs .fa-cog, .o_control_panel_breadcrumbs .oi { color: $dw-gold !important; }
+
+    .o_searchview {
+        background: $dw-paper !important;
+        border: 1px solid $dw-gold !important;
+        border-radius: 999px 0 0 999px;
+        color: $dw-ink;
+    }
+    .o_searchview_dropdown_toggler {
+        background: $dw-cream !important;
+        border: 1px solid $dw-gold !important;
+        border-radius: 0 999px 999px 0;
+        color: $dw-ink !important;
+    }
+    .o_cp_pager {
+        background: $dw-paper;
+        color: $dw-ink;
+        border-radius: 999px;
+        padding: 2px 10px;
+        .o_pager_value, .o_pager_limit, .btn { color: $dw-ink !important; }
+    }
+    .o_cp_switch_buttons .btn {
+        background: $dw-paper !important;
+        border-color: $dw-gold !important;
+        color: $dw-ink !important;
+        &.active { background: $dw-gold !important; }
+    }
+
+    // ---------- Empty state ----------
+    .o_view_nocontent .o_nocontent_help {
+        max-width: 520px;
+        padding: 34px 40px;
+        background: $dw-paper;
+        border: 2px solid $dw-gold;
+        border-radius: 28px;
+        box-shadow: 0 0 0 8px rgba($dw-cream, .12), 0 24px 60px rgba(#140C28, .45);
+        color: $dw-ink;
+
+        p { color: $dw-ink; }
+        .o_view_nocontent_smiling_face, .o_view_nocontent_empty_folder {
+            font-family: $dw-head;
+            font-size: 1.5rem;
+            &::before {
+                content: "" !important;
+                display: block;
+                width: 130px;
+                height: 130px;
+                margin: 0 auto 18px;
+                background: $dw-indigo url("/dwell_management/static/src/img/logo.png") center / 82px auto no-repeat !important;
+                border-radius: 50%;
+            }
+        }
+    }
+
+    // ---------- List ----------
+    .o_list_renderer { padding: 0 24px 24px; }
+    .o_list_table {
+        --table-bg: #{$dw-paper};
+        --table-color: #{$dw-ink};
+        --table-striped-bg: #{$dw-paper};
+        --table-hover-bg: #{$dw-cream};
+        --table-hover-color: #{$dw-ink};
+        background: $dw-paper;
+        color: $dw-ink;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 44px rgba(#140C28, .4);
+
+        thead th {
+            background: $dw-cream !important;
+            color: $dw-indigo !important;
+            border-bottom: 2px solid $dw-gold !important;
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+            font-size: .74rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        tbody td {
+            border-color: $dw-line !important;
+            padding-top: 13px !important;
+            padding-bottom: 13px !important;
+        }
+        tfoot td { background: $dw-cream !important; color: $dw-ink; }
+        .o_data_row .o_data_cell:not(.text-muted) { color: $dw-ink; }
+    }
+
+    // ---------- Form ----------
+    .o_form_view {
+        .o_form_statusbar {
+            background: transparent !important;
+            border: 0 !important;
+        }
+        .o_form_sheet {
+            background: $dw-paper !important;
+            color: $dw-ink;
+            border: 1px solid $dw-gold !important;
+            border-top: 8px solid $dw-gold !important;
+            border-radius: 22px;
+            box-shadow: 0 22px 54px rgba(#140C28, .42);
+        }
+        .oe_title h1, .o_horizontal_separator { color: $dw-indigo !important; }
+        .o_horizontal_separator {
+            border-bottom: 1px solid $dw-line;
+            padding-bottom: 6px;
+            text-transform: none;
+            font-size: 1.1rem;
+        }
+        .o_form_label { color: $dw-indigo; font-weight: 700; }
+        .o_notebook .nav-link.active {
+            background: $dw-paper !important;
+            color: $dw-indigo !important;
+            border-top: 3px solid $dw-gold !important;
+        }
+        .o_notebook .o_list_table { box-shadow: none; border-radius: 0; }
+        .o_notebook .o_list_renderer { padding: 0; }
+
+        .o_statusbar_status .o_arrow_button {
+            background: $dw-paper !important;
+            color: $dw-ink !important;
+            border: 1px solid $dw-gold !important;
+            border-radius: 999px !important;
+            margin-left: 6px;
+            &::before, &::after { display: none !important; }
+            &.o_arrow_button_current {
+                background: $dw-gold !important;
+                font-weight: 700;
+                opacity: 1;
+            }
+        }
+    }
+
+    // ---------- Property cards ----------
+    .dwell-kanban-grid .o_kanban_renderer.o_kanban_ungrouped {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        grid-auto-rows: max-content;
+        align-content: start;
+        gap: 22px;
+        padding: 8px 24px 28px;
+
+        .o_kanban_ghost { display: none !important; }
+        .o_view_nocontent { grid-column: 1 / -1; }
+
+        .o_kanban_record {
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden;
+            background: $dw-paper !important;
+            color: $dw-ink;
+            border: 1px solid $dw-gold !important;
+            border-radius: 22px !important;
+            box-shadow: 0 14px 34px rgba(#140C28, .42);
+            transition: transform .18s ease, box-shadow .18s ease;
+
+            &:hover, &:focus-visible {
+                transform: translateY(-4px);
+                box-shadow: 0 0 0 3px rgba($dw-gold, .55), 0 22px 42px rgba(#140C28, .5);
+            }
+        }
+    }
+}
+
+.dwell-card-banner {
+    position: relative;
+    height: 128px;
+    background:
+        url("/dwell_management/static/src/img/spark.svg") 18px 18px / 20px no-repeat,
+        url("/dwell_management/static/src/img/spark.svg") 44px 42px / 10px no-repeat,
+        url("/dwell_management/static/src/img/spark.svg") 82% 74% / 15px no-repeat,
+        url("/dwell_management/static/src/img/logo.png") center / 78px auto no-repeat,
+        linear-gradient(140deg, #2B1F4A 0%, #402F67 55%, #7A4C93 100%);
+    border-bottom: 3px solid $dw-gold;
+}
+.dwell-status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    background: $dw-cream;
+    color: $dw-ink;
+    &.dwell-status-active { background: #CDEFD9; color: #14532D; }
+    &.dwell-status-maintenance { background: $dw-gold; color: #3D2605; }
+    &.dwell-status-draft { background: $dw-pink; color: #5B1A3C; }
+}
+.dwell-card-body { padding: 16px 18px 18px; }
+.dwell-card-title {
+    color: $dw-indigo !important;
+    font-size: 1.3rem;
+    overflow-wrap: anywhere;
+}
+.dwell-card-sub { color: #6B5C85; font-size: .86rem; }
+.dwell-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid $dw-line;
+}
+.dwell-card-type {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #EFE3F8;
+    color: $dw-indigo;
+    font-size: .8rem;
+    font-weight: 700;
+}
+.dwell-card-units strong {
+    font-family: $dw-head;
+    font-size: 1.35rem;
+    color: $dw-indigo;
+    margin-right: 4px;
+}
+
+// ---------- Buttons ----------
+.o_web_client, .modal {
+    .btn-primary {
+        background: $dw-gold !important;
+        border: 1px solid $dw-gold !important;
+        color: $dw-ink !important;
+        font-weight: 700;
+        border-radius: 999px;
+        padding-left: 18px;
+        padding-right: 18px;
+        &:hover { background: #F5CC86 !important; }
+        &:focus-visible { outline: 3px solid $dw-orchid; outline-offset: 2px; }
+    }
+}
+.o_web_client .o_control_panel {
+    .o-kanban-button-new::after, .o_list_button_add::after, .o_form_button_create::after {
+        content: " \2726";
+    }
+}
+
+@media (max-width: 767px) {
+    .o_web_client > .o_action_manager { background-size: 150px auto, 180px auto, 640px 640px, cover !important; }
+    .o_web_client > .o_action_manager .o_list_renderer { padding: 0 8px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dwell-kanban-grid .o_kanban_record { transition: none !important; }
+}

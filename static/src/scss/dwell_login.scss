@@ -1,0 +1,180 @@
+// DWELL login page. Uses the same class names as the old dwell_login.css,
+// so the existing login XML template keeps working.
+
+@font-face {
+    font-family: "Dwell Heading";
+    src: local("Kelvinch Bold"), local("Kelvinch-Bold"),
+         url("/dwell_management/static/src/fonts/Kelvinch-Bold.otf") format("opentype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Dwell Body";
+    src: url("/dwell_management/static/src/fonts/OpenSans.ttf") format("truetype");
+    font-weight: 300 800;
+    font-display: swap;
+}
+
+body:has(.oe_login_form) {
+    min-height: 100vh;
+    font-family: "Dwell Body", "Open Sans", sans-serif !important;
+    background:
+        url("/dwell_management/static/src/img/wave_tr.svg") right top / 270px auto no-repeat fixed,
+        url("/dwell_management/static/src/img/wave_bl.svg") left bottom / 330px auto no-repeat fixed,
+        url("/dwell_management/static/src/img/stars.svg") 0 0 / 640px 640px repeat fixed,
+        #402F67 !important;
+
+    // let the backdrop show through Odoo's wrappers
+    #wrapwrap, #wrapwrap > main { background: transparent !important; }
+
+    .card {
+        position: relative;
+        z-index: 2;
+        background: #FFF9EA !important;
+        color: #2F2150 !important;
+        border: 1px solid #EBB869 !important;
+        border-top: 8px solid #EBB869 !important;
+        border-radius: 22px !important;
+        box-shadow: 0 22px 54px rgba(20, 12, 40, .45);
+    }
+}
+
+.oe_login_form {
+    position: relative;
+    z-index: 2;
+    color: #2F2150;
+
+    label, .form-label { color: #402F67; font-weight: 700; }
+    .form-control {
+        background: #fff;
+        color: #2F2150;
+        border: 1px solid #D9C9A3;
+        border-radius: 12px;
+        &:focus { border-color: #C671D1; box-shadow: 0 0 0 3px rgba(198, 113, 209, .3); }
+    }
+    .btn-primary, button[type="submit"].btn-primary {
+        background: #EBB869 !important;
+        border: 1px solid #EBB869 !important;
+        color: #2F2150 !important;
+        font-weight: 700;
+        border-radius: 999px !important;
+        &:hover { background: #F5CC86 !important; }
+        &:focus-visible { outline: 3px solid #C671D1; outline-offset: 2px; }
+    }
+}
+
+.dwell-stars-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.dwell-star { position: fixed; color: #EBB869; user-select: none; }
+.dwell-star-1 { top: 10%; left: 9%; font-size: 2.2rem; }
+.dwell-star-2 { top: 22%; right: 22%; font-size: 1.5rem; color: #FFCCE3; }
+.dwell-star-3 { bottom: 24%; left: 28%; font-size: 1.7rem; }
+.dwell-star-4 { bottom: 11%; right: 10%; font-size: 2.6rem; }
+
+.dwell-brand-header { position: relative; z-index: 2; }
+.dwell-badge {
+    display: inline-block;
+    font-family: "Bauhaus Pro", "Dwell Heading", Georgia, serif;
+    font-size: 1.8rem;
+    letter-spacing: .08em;
+    color: #402F67;
+}
+.dwell-subtitle { margin-top: .25rem; font-size: .85rem; color: #6B5C85; }
+
+body:has(.oe_login_form) .card img[src*="company_logo"] {
+    display: none !important;
+}
+
+// ---------- Wider, solid, dreamy login card ----------
+body:has(.oe_login_form) {
+    .container .card {
+        width: 100%;
+        max-width: 470px !important;
+        overflow: hidden;
+        opacity: 1;
+        background: rgba(255, 249, 234, 0.85) !important;
+        border-radius: 28px !important;
+
+        .card-body {
+            background: transparent !important;
+            padding: 24px 40px;
+        }
+        // hides the empty "Your logo" area and its line
+        .card-body > .text-center.border-bottom { display: none !important; }
+    }
+
+    // logo on an indigo circle
+    .dwell-brand-header {
+        position: relative;
+        padding-top: 120px;
+
+        &::before, &::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        &::before {
+            top: 0;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 35%, #5B4490, #2B1F4A 78%);
+            box-shadow: 0 0 0 6px rgba(235, 184, 105, .35), 0 0 34px 10px rgba(198, 113, 209, .38);
+        }
+        &::after {   // shows only the house, not the small text under it
+            top: 17px;
+            width: 70px;
+            height: 69px;
+            background: url("/dwell_management/static/src/img/logo.png") center top / 70px auto no-repeat;
+        }
+    }
+
+    // dreamy DWELL: the deck's lettering filled with a slow shimmer
+    .dwell-badge {
+        position: relative;
+        display: block;
+        width: 230px;
+        max-width: 80%;
+        aspect-ratio: 480 / 119;
+        margin: 0 auto 10px;
+        font-size: 0;
+        filter: drop-shadow(0 0 7px rgba(198, 113, 209, .65)) drop-shadow(0 3px 14px rgba(235, 184, 105, .55));
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(100deg, #402F67, #8750B8, #CF6FC0, #D99A5B, #8750B8, #402F67);
+            background-size: 220% 100%;
+            -webkit-mask: url("/dwell_management/static/src/img/wordmark.png") center / contain no-repeat;
+            mask: url("/dwell_management/static/src/img/wordmark.png") center / contain no-repeat;
+            animation: dwell-shimmer 7s ease-in-out infinite alternate;
+        }
+    }
+
+    .dwell-subtitle { font-size: .95rem; letter-spacing: .03em; }
+}
+
+@keyframes dwell-shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+@media (max-width: 575px) {
+    body:has(.oe_login_form) .container .card .card-body { padding: 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body:has(.oe_login_form) .dwell-badge::before { animation: none; }
+}
+@media (min-width: 576px) {
+    body:has(.oe_login_form) .container.py-5 {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+    body:has(.oe_login_form) .container .card {
+        zoom: 0.75;
+    }
+}
