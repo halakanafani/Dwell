@@ -3,3 +3,4 @@ from . import unit
 from . import booking
 from . import rental_agreement
 from . import permit
+from . import service_task
