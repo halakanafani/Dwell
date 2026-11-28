@@ -4,7 +4,7 @@
     'category': 'Real Estate',
     'summary': 'Short-Term Rental & DTCM Compliance System',
     'author': 'Supernova Team',
-    'depends': ['base'],
+    'depends': ['base',"web"],
 
     'data': [
         'security/security.xml',
@@ -18,12 +18,16 @@
         'views/permit_views.xml',
         'report/rental_agreement_report.xml',
         'views/service_task_views.xml',
+        "views/login_templates.xml",
+    ],'assets': {
+    'web.assets_backend': [
+        'dwell_management/static/src/scss/dwell_theme.scss',
     ],
-    'assets': {
-        'web.assets_backend': [
-            'dwell_management/static/src/css/dwell_theme.css',
-        ],
-    },
+    'web.assets_frontend': [
+        'dwell_management/static/src/scss/dwell_login.scss',
+    ],
+},
     'installable': True,
     'application': True,
+    "license": "LGPL-3",
 }
