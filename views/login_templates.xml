@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dwell_login_layout" inherit_id="web.login_layout" priority="30" name="Dwell Login Layout">
+        <xpath expr="//t[@t-out='0']" position="before">
+            <div class="dwell-brand-header text-center mb-3">
+                <div class="dwell-badge">DWELL</div>
+                <div class="dwell-subtitle">Holiday Home &amp; Short-Term Rental Portal</div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
