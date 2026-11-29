@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import fields, models, api
 
 
 class DwellUnit(models.Model):
@@ -25,8 +25,13 @@ class DwellUnit(models.Model):
             ('villa', 'Villa'),
         ],
         string='Unit Type',
-        required=True,
+        compute='_compute_unit_type',
     )
+
+    @api.depends('property_id.property_type')
+    def _compute_unit_type(self):
+        for unit in self:
+            unit.unit_type = unit.property_id.property_type
 
     _check_bedrooms = models.Constraint(
         'CHECK(bedrooms >= 0)',

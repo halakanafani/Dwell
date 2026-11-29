@@ -81,14 +81,10 @@
                         <page name="units" string="Units" groups="dwell_management.group_dwell_manager">
                             <field name="unit_ids">
                                 <list editable="bottom">
-                                    <field name="name"/>
-                                    <field name="unit_type" widget="badge"/>
+                                    <field name="name" string="Unit Name"/>
+                                    <field name="unit_type" widget="badge" readonly="1"/>
                                     <field name="bedrooms"/>
-                                    <field name="unit_status" widget="badge" decoration-success="unit_status == 'ready'" decoration-warning="unit_status == 'in_cleaning'"/>
-                                    <field name="has_private_pool" invisible="unit_type != 'villa'"/>
-                                    <field name="number_of_floors" invisible="unit_type != 'villa'"/>
-                                    <field name="building_name" string="Building Name" invisible="unit_type != 'apartment'"/>
-                                    <field name="building_access_info" invisible="unit_type != 'apartment'"/>
+                                    <field name="unit_status" widget="selection_badge"/>
                                 </list>
                             </field>
                         </page>
