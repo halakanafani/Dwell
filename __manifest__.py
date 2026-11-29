@@ -17,6 +17,7 @@
         'data/cron_data.xml',
         'views/rental_agreement_views.xml',
         'views/permit_views.xml',
+        'views/service_task_views.xml',
         'report/rental_agreement_report.xml',
         'views/service_task_views.xml',
         "views/login_templates.xml",
