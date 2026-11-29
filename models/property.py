@@ -28,11 +28,13 @@ class DwellProperty(models.Model):
         'dwell.unit',
         'property_id',
         string='Units',
+        groups='dwell_management.group_dwell_manager',
     )
 
     unit_count = fields.Integer(
         string='Number of Units',
         compute='_compute_unit_count',
+        groups='dwell_management.group_dwell_manager',
     )
 
     @api.depends('unit_ids')

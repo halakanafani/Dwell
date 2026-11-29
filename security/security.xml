@@ -1,13 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data noupdate="1">
-        <!-- Property Manager Group -->
-        <record id="group_dwell_manager" model="res.groups">
-            <field name="name">Property Manager</field>
-        </record>
+    <record id="group_dwell_staff" model="res.groups">
+        <field name="name">Field Staff</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
 
-        <!-- Field Service Staff Group -->
-        <record id="group_dwell_staff" model="res.groups">
-            <field name="name">Field Staff</field>
-        </record>
-    </data>
+    <record id="group_dwell_manager" model="res.groups">
+        <field name="name">Property Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_dwell_staff'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
 </odoo>

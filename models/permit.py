@@ -84,8 +84,8 @@ class DwellPermit(models.Model):
     permit_type = fields.Selection(
         [('individual', 'Individual Owner'), ('operator', 'Operator')],
         string='Permit Type', required=True, default='individual')
-    # TODO: switch to 'dwell.unit' once unit.py exists
-    unit_id = fields.Many2one('dwell.property', string='Unit', required=True, ondelete='restrict')
+   
+    unit_id = fields.Many2one('dwell.unit', string='Unit', required=True, ondelete='restrict')
     manager_id = fields.Many2one(
         'res.users', string='Property Manager', required=True,
         default=lambda self: self.env.user)

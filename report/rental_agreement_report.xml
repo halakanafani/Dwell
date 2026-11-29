@@ -1,7 +1,7 @@
 
 <odoo>
 
-    <!-- Registers the Rental Agreement PDF report -->
+    git add report/rental_agreement_report.xml
     <record id="action_report_rental_agreement" model="ir.actions.report">
         <field name="name">Print Rental Agreement</field>
         <field name="model">dwell.rental.agreement</field>
@@ -10,20 +10,20 @@
         <field name="print_report_name">'Rental_Agreement_' + (object.name or '')</field>
     </record>
 
-    <!-- Defines the Rental Agreement PDF -->
+    
     <template id="report_rental_agreement_document">
 
         <t t-call="web.html_container">
 
-            <!-- Prints each selected rental agreement -->
+            
             <t t-foreach="docs" t-as="doc">
 
-                <!-- Basic layout removes Odoo's default company header -->
+                
                 <t t-call="web.basic_layout">
 
                     <div class="page">
 
-                        <!-- Dwell purple and cream title -->
+                        
                         <div style="background-color:#45255e;
                                     padding:20px;
                                     text-align:center;">
@@ -38,7 +38,7 @@
 
                         </div>
 
-                        <!-- Agreement information -->
+                        
                         <div style="margin-top:25px;">
 
                             <h4 style="color:#45255e;">
@@ -60,13 +60,13 @@
                                 <span t-field="doc.guest_name"/>
                             </p>
 
-                            <!-- Booking selected for the agreement -->
+                            
                             <p>
                                 <strong>Booking Reference:</strong>
                                 <span t-field="doc.booking_id"/>
                             </p>
 
-                            <!-- Property linked to the selected booking -->
+                            
                             <p>
                                 <strong>Property:</strong>
                                 <span t-field="doc.property_id"/>
@@ -84,7 +84,7 @@
 
                         </div>
 
-                        <!-- Terms copied from the selected template -->
+                        
                         <div style="margin-top:25px;">
 
                             <h4 style="color:#45255e;
@@ -98,7 +98,7 @@
 
                         </div>
 
-                        <!-- House rules copied from the template -->
+                        
                         <div style="margin-top:25px;">
 
                             <h4 style="color:#45255e;
@@ -112,7 +112,7 @@
 
                         </div>
 
-                        <!-- Signature section -->
+                        
                         <div style="margin-top:45px;">
 
                             <h4 style="color:#45255e;">
