@@ -1,6 +1,6 @@
 
 from odoo import models, fields, api
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 
 # Stores reusable rental agreement templates
@@ -126,6 +126,21 @@ class RentalAgreement(models.Model):
        default='draft',
        required=True,
        copy=False)
+    
+    # Prevents multiple agreements for the same booking
+    @api.constrains('booking_id')
+    def _check_duplicate_booking(self):
+        for agreement in self:
+            if agreement.booking_id:
+                duplicate = self.search_count([
+                    ('booking_id', '=', agreement.booking_id.id),
+                    ('id', '!=', agreement.id)
+                ])
+
+                if duplicate:
+                    raise ValidationError(
+                        'A rental agreement already exists for this booking.'
+                    )
 
     # Automatically assigns an agreement number when saving
     @api.model_create_multi
@@ -174,11 +189,11 @@ class RentalAgreement(models.Model):
                     'Please select a booking and agreement template.'
                 )
 
-            # Cancelled bookings cannot generate agreements
-            if agreement.booking_id.booking_status == 'cancelled':
+            # Blocks agreements for cancelled or completed bookings
+            if agreement.booking_id.booking_status in ('cancelled', 'checked_out'):
                 raise UserError(
-                    'Cannot generate an agreement for a cancelled booking.'
-                )
+                     'Cannot generate an agreement for a cancelled or checked-out booking.'
+            )
 
             # Copies booking details and saves the generated agreement
             agreement.write({
