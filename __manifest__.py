@@ -9,6 +9,7 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        'data/vip_perk_data.xml',
         'data/rental_agreement_sequence.xml',
         'views/property_views.xml',
         'views/menus.xml',

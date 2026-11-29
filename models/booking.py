@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import models, fields, api, _
+from odoo import models, fields, api, Command, _
 from odoo.exceptions import ValidationError
 
 class DwellBooking(models.Model):
@@ -43,7 +43,11 @@ class DwellBooking(models.Model):
 
     # Special Booking Features
     special_requests = fields.Text(string='Special Requests')
-    vip_perks = fields.Char(string='VIP Perks')
+    vip_perk_ids = fields.Many2many('dwell.vip.perk', string='VIP Perks')
+
+    # Allergies (asked for every booking)
+    has_allergies = fields.Selection([('no', 'No'), ('yes', 'Yes')], string='Any Allergies?')
+    allergy_details = fields.Text(string='Allergy List')
     cancellation_reason = fields.Text(string='Cancellation / Rejection Reason')
 
     # Sequence Generator for Booking Reference
@@ -81,3 +85,18 @@ class DwellBooking(models.Model):
     def action_cancel_booking(self):
         for record in self:
             record.booking_status = 'cancelled'
+
+    def action_select_all_vip_perks(self):
+        self.ensure_one()
+        self.vip_perk_ids = [Command.set(self.env['dwell.vip.perk'].search([]).ids)]
+        return True
+
+    def action_deselect_all_vip_perks(self):
+        self.ensure_one()
+        self.vip_perk_ids = [Command.clear()]
+        return True
+
+    @api.onchange('has_allergies')
+    def _onchange_has_allergies(self):
+        if self.has_allergies != 'yes':
+            self.allergy_details = False

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="perk_airport" model="dwell.vip.perk"><field name="name">Airport pickup</field></record>
+    <record id="perk_early_in" model="dwell.vip.perk"><field name="name">Early check-in</field></record>
+    <record id="perk_late_out" model="dwell.vip.perk"><field name="name">Late check-out</field></record>
+    <record id="perk_basket" model="dwell.vip.perk"><field name="name">Welcome basket</field></record>
+    <record id="perk_cleaning" model="dwell.vip.perk"><field name="name">Daily housekeeping</field></record>
+    <record id="perk_flowers" model="dwell.vip.perk"><field name="name">Fresh flowers</field></record>
+    <record id="perk_fridge" model="dwell.vip.perk"><field name="name">Stocked fridge</field></record>
+    <record id="perk_concierge" model="dwell.vip.perk"><field name="name">Concierge service</field></record>
+    <record id="perk_chef" model="dwell.vip.perk"><field name="name">Private chef</field></record>
+    <record id="perk_spa" model="dwell.vip.perk"><field name="name">In-home spa treatment</field></record>
+</odoo>

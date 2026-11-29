@@ -51,13 +51,21 @@
                             <field name="customer_name"/>
                             <field name="customer_email"/>
                             <field name="customer_phone"/>
+                            <field name="has_allergies" widget="radio" options="{'horizontal': true}"/>
+                            <field name="allergy_details" invisible="has_allergies != 'yes'" required="has_allergies == 'yes'" placeholder="One per line, e.g. Peanuts"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Special Requests &amp; VIP Perks" invisible="booking_type != 'special'">
                             <group>
                                 <field name="special_requests"/>
-                                <field name="vip_perks"/>
+                            </group>
+                            <div class="d-flex gap-2 my-2">
+                                <button name="action_select_all_vip_perks" string="Select All" type="object" class="btn-primary" groups="dwell_management.group_dwell_manager"/>
+                                <button name="action_deselect_all_vip_perks" string="Deselect All" type="object" class="btn-secondary" groups="dwell_management.group_dwell_manager"/>
+                            </div>
+                            <group>
+                                <field name="vip_perk_ids" widget="many2many_checkboxes"/>
                             </group>
                         </page>
                         <page string="Cancellation Info" invisible="booking_status != 'cancelled'">

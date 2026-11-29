@@ -4,3 +4,4 @@ from . import booking
 from . import rental_agreement
 from . import permit
 from . import service_task
+from . import vip_perk
