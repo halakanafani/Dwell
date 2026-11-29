@@ -22,7 +22,7 @@
                     <group>
                         <field name="name"/>
                         <field name="property_id"/>
-                        <field name="unit_type"/>
+                        <field name="unit_type" readonly="1"/>
                         <field name="bedrooms"/>
                         <field name="unit_status"/>
                     </group>
@@ -33,7 +33,6 @@
                     </group>
 
                     <group string="Apartment Details" invisible="unit_type != 'apartment'">
-                        <field name="building_name"/>
                         <field name="building_access_info"/>
                     </group>
                 </sheet>
