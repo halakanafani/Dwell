@@ -1,29 +1,124 @@
-
 from odoo import models, fields, api
 from odoo.exceptions import UserError, ValidationError
 
-# Defines the Rental Agreement model for Dwell
+
+# Stores reusable rental agreement templates
+class AgreementTemplate(models.Model):
+    _name = 'dwell.agreement.template'
+    _description = 'Dwell Agreement Template'
+
+    # Name used to identify the template
+    name = fields.Char(
+        string='Template Name',
+        required=True
+    )
+
+    # Standard rental terms for the agreement
+    content = fields.Text(
+        string='Terms and Conditions',
+        required=True
+    )
+
+    # Rules guests must follow during their stay
+    house_rules = fields.Text(
+        string='House Rules'
+    )
+
+    # Allows templates to be archived instead of deleted
+    active = fields.Boolean(
+        string='Active',
+        default=True
+    )
+
+
+# Stores individual rental agreements for guests
 class RentalAgreement(models.Model):
     _name = 'dwell.rental.agreement'
     _description = 'Dwell Rental Agreement'
+    _order = 'id desc'
 
+    # Links the agreement to an existing booking from Hala's model
+    booking_id = fields.Many2one(
+        'dwell.booking',
+        string='Booking',
+        required=True,
+        ondelete='restrict'
+    )
+
+    # Links the agreement to a reusable template
+    template_id = fields.Many2one(
+        'dwell.agreement.template',
+        string='Agreement Template',
+        required=True,
+        ondelete='restrict'
+    )
+
+    # Stores the agreement's terms and conditions
+    terms_content = fields.Text(
+        string='Terms and Conditions'
+    )
+
+    # Stores the agreement's house rules
+    house_rules = fields.Text(
+        string='House Rules'
+    )
+
+    # Gets the property from the selected booking
+    property_id = fields.Many2one(
+        'dwell.property',
+        string='Property',
+        related='booking_id.property_id',  # Gets Hala's booking property
+        store=True,  # Stores and synchronizes the value
+        readonly=True  # Prevents manual editing
+    )
+
+    # Gets the check-in date from the booking
+    check_in_date = fields.Date(
+        string='Check-In Date',
+        related='booking_id.check_in_date',  # Gets booking check-in date
+        store=True,  # Stores and synchronizes the value
+        readonly=True  # Prevents manual editing
+    )
+
+    # Gets the check-out date from the booking
+    check_out_date = fields.Date(
+        string='Check-Out Date',
+        related='booking_id.check_out_date',  # Gets booking check-out date
+        store=True,  # Stores and synchronizes the value
+        readonly=True  # Prevents manual editing
+    )
+
+    # Unique reference generated for each rental agreement
     name = fields.Char(
         string='Agreement Reference',
-        required=True
+        required=True,
+        default='New',
+        copy=False,
+        readonly=True
     )
-# Stores the name of the guest
+
+    # Stores the guest name from the selected booking
     guest_name = fields.Char(
         string='Guest Name',
         required=True
     )
-# Automatically sets the agreement date to today
+
+    # Automatically sets the agreement date to today
     agreement_date = fields.Date(
         string='Agreement Date',
-        default=fields.Date.today
+        default=fields.Date.context_today,
+        required=True
     )
-# Tracks the current status of the agreement
+
+    # Stores the reason when an agreement is rejected
+    rejection_reason = fields.Text(
+        string='Rejection Reason'
+    )
+
+    # Tracks the different stages of a rental agreement
     status = fields.Selection([
         ('draft', 'Draft'),
+        ('generated', 'Generated'),
         ('signed', 'Signed'),
         ('rejected', 'Rejected')
     ], string='Status',
@@ -159,4 +254,3 @@ class RentalAgreement(models.Model):
         return self.env.ref(
             'dwell_management.action_report_rental_agreement'
         ).report_action(self)
-

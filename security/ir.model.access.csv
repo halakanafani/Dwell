@@ -17,3 +17,5 @@ access_field_service_staff_staff,field.service.staff.staff,model_field_service_s
 access_field_service_staff_manager,field.service.staff.manager,model_field_service_staff,group_dwell_manager,1,1,1,1
 access_dwell_vip_perk_staff,dwell.vip.perk.staff,model_dwell_vip_perk,group_dwell_staff,1,0,0,0
 access_dwell_vip_perk_manager,dwell.vip.perk.manager,model_dwell_vip_perk,group_dwell_manager,1,1,1,1
+access_dwell_agreement_template_staff,dwell.agreement.template.staff,model_dwell_agreement_template,group_dwell_staff,1,0,0,0
+access_dwell_agreement_template_manager,dwell.agreement.template.manager,model_dwell_agreement_template,group_dwell_manager,1,1,1,1

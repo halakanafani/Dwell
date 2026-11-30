@@ -26,6 +26,8 @@ class DwellUnit(models.Model):
         ],
         string='Unit Type',
         compute='_compute_unit_type',
+        store=True,
+        readonly=False,
     )
 
     @api.depends('property_id.property_type')
