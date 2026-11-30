@@ -22,7 +22,7 @@
                     <group>
                         <field name="name"/>
                         <field name="property_id"/>
-                        <field name="unit_type" readonly="1"/>
+                        <field name="unit_type" />
                         <field name="bedrooms"/>
                         <field name="unit_status"/>
                     </group>
